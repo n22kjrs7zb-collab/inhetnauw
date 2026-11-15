@@ -15,19 +15,43 @@
         });
         var textColorKeys = ['inkt', 'marine', 'accent', 'wit'];
         var backgroundColorKeys = ['marine', 'kaart', 'pagina', 'inkt'];
+        var tileBackgroundKeys = ['pagina', 'kaart', 'marine', 'inkt'];
         var textColorClasses = textColorKeys.map(function (key) {
             return 'ihn-samenvatting-tekst-' + key;
         });
         var backgroundColorClasses = backgroundColorKeys.map(function (key) {
             return 'ihn-samenvatting-achtergrond-' + key;
         });
+        var tileBackgroundClasses = tileBackgroundKeys.map(function (key) {
+            return 'ihn-samenvatting-tegel-achtergrond-' + key;
+        });
+        var tileBackgroundClass = null;
 
         if (!editor || !source || !toolbar) {
             return;
         }
 
+        if (editor.children.length === 1 && editor.firstElementChild.tagName === 'DIV') {
+            tileBackgroundClasses.some(function (className) {
+                if (editor.firstElementChild.classList.contains(className)) {
+                    tileBackgroundClass = className;
+                    editor.innerHTML = editor.firstElementChild.innerHTML;
+                    return true;
+                }
+                return false;
+            });
+        }
+
         function syncSource() {
-            source.value = editor.innerHTML;
+            if (!tileBackgroundClass) {
+                source.value = editor.innerHTML;
+                return;
+            }
+
+            var wrapper = document.createElement('div');
+            wrapper.className = tileBackgroundClass;
+            wrapper.innerHTML = editor.innerHTML;
+            source.value = wrapper.outerHTML;
         }
 
         function getEditorRange() {
@@ -116,8 +140,20 @@
                 classesToReplace.forEach(function (existingClass) {
                     existingWrapper.classList.remove(existingClass);
                 });
-                existingWrapper.classList.add(className);
+                if (className) {
+                    existingWrapper.classList.add(className);
+                } else if (!existingWrapper.className) {
+                    existingWrapper.removeAttribute('class');
+                }
+                if (!existingWrapper.attributes.length) {
+                    unwrap(existingWrapper);
+                    return;
+                }
                 selectWrapper(existingWrapper);
+                return;
+            }
+
+            if (!className) {
                 return;
             }
 
@@ -225,12 +261,20 @@
             var command = button.getAttribute('data-command');
             var colorClass = button.getAttribute('data-color-class');
             var colorKind = button.getAttribute('data-color-kind');
+            var clearColorKind = button.getAttribute('data-clear-color-kind');
+            var tileBackground = button.getAttribute('data-tile-background');
             var baselineShift = button.getAttribute('data-baseline-shift');
             if (command) {
                 getEditorRange();
                 document.execCommand(command, false, null);
             } else if (colorClass) {
                 applyColor(colorClass, colorKind);
+            } else if (clearColorKind) {
+                applyColor('', clearColorKind);
+            } else if (button.hasAttribute('data-tile-background')) {
+                tileBackgroundClass = tileBackground
+                    ? 'ihn-samenvatting-tegel-achtergrond-' + tileBackground
+                    : null;
             } else if (baselineShift) {
                 applyStyle('vertical-align', baselineShift, 'data-ihn-baseline-shift');
             } else if (button.hasAttribute('data-reset-format')) {

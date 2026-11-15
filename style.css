@@ -375,13 +375,29 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 .ihn-verhaal {
     position: relative;
     background-color: var(--color-card-bg);
-    border: none;
+    border: 1px solid #000;
     border-radius: 20px;
     padding: 1.75rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
     box-sizing: border-box;
+}
+
+.ihn-verhaal.ihn-samenvatting-tegel-achtergrond-pagina {
+    background-color: #fff;
+}
+
+.ihn-verhaal.ihn-samenvatting-tegel-achtergrond-kaart {
+    background-color: #ebe6dc;
+}
+
+.ihn-verhaal.ihn-samenvatting-tegel-achtergrond-marine {
+    background-color: #2f4a7a;
+}
+
+.ihn-verhaal.ihn-samenvatting-tegel-achtergrond-inkt {
+    background-color: #1c1c1c;
 }
 
 .ihn-home-feature {

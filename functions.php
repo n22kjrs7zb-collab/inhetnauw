@@ -95,10 +95,25 @@ function ihn_samenvatting_tekst($post_id) {
 function ihn_samenvatting($post_id) {
     $opgemaakte_samenvatting = get_post_meta($post_id, '_ihn_samenvatting', true);
     if ($opgemaakte_samenvatting !== '') {
+        $opgemaakte_samenvatting = preg_replace(
+            '/^\s*<div class="ihn-samenvatting-tegel-achtergrond-(?:pagina|kaart|marine|inkt)">([\s\S]*)<\/div>\s*$/',
+            '$1',
+            $opgemaakte_samenvatting,
+            1
+        );
         return wp_kses_post($opgemaakte_samenvatting);
     }
 
     return nl2br(esc_html(ihn_samenvatting_tekst($post_id)));
+}
+
+function ihn_samenvatting_tegel_achtergrond($post_id) {
+    $samenvatting = get_post_meta($post_id, '_ihn_samenvatting', true);
+    if (preg_match('/^\s*<div class="ihn-samenvatting-tegel-achtergrond-(pagina|kaart|marine|inkt)">/', $samenvatting, $match)) {
+        return $match[1];
+    }
+
+    return '';
 }
 
 function ihn_samenvatting_meta_box() {
@@ -166,6 +181,16 @@ function ihn_samenvatting_meta_box_html($post) {
                         <span class="ihn-summary-swatch-background ihn-summary-swatch-<?php echo esc_attr($kleur); ?>" aria-hidden="true"></span>
                     </button>
                 <?php endforeach; ?>
+                <button type="button" class="button ihn-summary-color-button" data-clear-color-kind="background" aria-label="Geen achtergrondkleur" title="Geen achtergrondkleur">Geen</button>
+            </fieldset>
+            <fieldset class="ihn-summary-color-group">
+                <legend>Tegelkleur</legend>
+                <?php foreach ($achtergrondkleuren as $kleur => $naam) : ?>
+                    <button type="button" class="button ihn-summary-color-button" data-tile-background="<?php echo esc_attr($kleur); ?>" aria-label="Tegelkleur: <?php echo esc_attr($naam); ?>" title="Tegelkleur: <?php echo esc_attr($naam); ?>">
+                        <span class="ihn-summary-swatch-background ihn-summary-swatch-<?php echo esc_attr($kleur); ?>" aria-hidden="true"></span>
+                    </button>
+                <?php endforeach; ?>
+                <button type="button" class="button ihn-summary-color-button" data-tile-background="" aria-label="Geen tegelkleur" title="Geen tegelkleur">Geen</button>
             </fieldset>
         </div>
         <div id="ihn_summary_editor" class="ihn-summary-editor-content" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Samenvatting voor tegels"><?php echo wp_kses_post($samenvatting); ?></div>
@@ -334,6 +359,11 @@ add_filter('the_content', function ($content) {
 
 // Eén verhaal-kaart: samenvatting en verwijzing (geen titel, geen nummer)
 function ihn_verhaal_kaart($post_id, $nummer, $klasse) {
+    $tegelkleur = ihn_samenvatting_tegel_achtergrond($post_id);
+    if ($tegelkleur !== '') {
+        $klasse .= ' ihn-samenvatting-tegel-achtergrond-' . $tegelkleur;
+    }
+
     ob_start();
     ?>
     <div class="ihn-verhaal <?php echo esc_attr($klasse); ?>">
@@ -769,7 +799,11 @@ function ihn_gerelateerde_verhalen() {
         <h2>Meer verhalen</h2>
         <div class="ihn-gerelateerde-grid">
             <?php foreach ($verhalen as $post) : setup_postdata($post); ?>
-            <div class="ihn-verhaal ihn-verhaal-2">
+            <?php
+            $tegelkleur = ihn_samenvatting_tegel_achtergrond($post->ID);
+            $tegelkleur_klasse = $tegelkleur !== '' ? ' ihn-samenvatting-tegel-achtergrond-' . $tegelkleur : '';
+            ?>
+            <div class="ihn-verhaal ihn-verhaal-2<?php echo esc_attr($tegelkleur_klasse); ?>">
                 <div class="verhaal-excerpt"><?php echo ihn_samenvatting($post->ID); ?></div>
                 <p class="verhaal-lees-verder">
                     Lees <a href="<?php echo esc_url(get_permalink($post->ID)); ?>"><em><?php echo esc_html(get_the_title($post->ID)); ?></em></a>
