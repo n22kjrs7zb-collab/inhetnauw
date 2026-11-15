@@ -1,0 +1,88 @@
+.ihn-samenvatting-kleur-oceaan { color: #fff; background-color: #2f4a7a; }
+.ihn-samenvatting-kleur-koraal { color: #1c1c1c; background-color: #ebe6dc; }
+.ihn-samenvatting-kleur-bos { color: #2563EB; background-color: #fff; }
+.ihn-samenvatting-kleur-bes { color: #fff; background-color: #1c1c1c; }
+
+.ihn-samenvatting-tekst-inkt { color: #1c1c1c; }
+.ihn-samenvatting-tekst-marine { color: #2f4a7a; }
+.ihn-samenvatting-tekst-accent { color: #2563EB; }
+.ihn-samenvatting-tekst-wit { color: #fff; }
+
+.ihn-samenvatting-achtergrond-pagina { background-color: #fff; }
+.ihn-samenvatting-achtergrond-kaart { background-color: #ebe6dc; }
+.ihn-samenvatting-achtergrond-marine { background-color: #2f4a7a; }
+.ihn-samenvatting-achtergrond-inkt { background-color: #1c1c1c; }
+
+.ihn-summary-editor-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px;
+    border: 1px solid #8c8f94;
+    background: #f6f7f7;
+}
+
+.ihn-summary-editor-toolbar .ihn-summary-color-button {
+    min-width: 32px;
+    padding: 3px 6px;
+}
+
+.ihn-summary-color-group {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin: 0;
+    padding: 0 4px;
+    border: 0;
+}
+
+.ihn-summary-color-group legend {
+    float: left;
+    margin-right: 4px;
+    font-size: 11px;
+}
+
+.ihn-summary-color-button span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+}
+
+.ihn-summary-swatch-text {
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ihn-summary-swatch-background {
+    border: 1px solid rgba(0, 0, 0, 0.18);
+}
+
+.ihn-summary-swatch-inkt { background-color: #1c1c1c; }
+.ihn-summary-swatch-marine { background-color: #2f4a7a; }
+.ihn-summary-swatch-accent { background-color: #2563EB; }
+.ihn-summary-swatch-wit { background-color: #fff; }
+.ihn-summary-swatch-pagina { background-color: #fff; }
+.ihn-summary-swatch-kaart { background-color: #ebe6dc; }
+
+.ihn-summary-swatch-text.ihn-summary-swatch-inkt { color: #1c1c1c; background-color: #fff; }
+.ihn-summary-swatch-text.ihn-summary-swatch-marine { color: #2f4a7a; background-color: #fff; }
+.ihn-summary-swatch-text.ihn-summary-swatch-accent { color: #2563EB; background-color: #fff; }
+.ihn-summary-swatch-text.ihn-summary-swatch-wit { color: #fff; background-color: #1c1c1c; }
+
+.ihn-summary-editor-content {
+    min-height: 150px;
+    padding: 10px;
+    border: 1px solid #8c8f94;
+    border-top: 0;
+    background: #fff;
+    color: #1d2327;
+    outline: none;
+}
+
+.ihn-summary-editor-content:focus {
+    border-color: #2271b1;
+    box-shadow: inset 0 0 0 1px #2271b1;
+}
