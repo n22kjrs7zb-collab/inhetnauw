@@ -622,6 +622,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     font-size: 1.02rem;
     line-height: 1.8;
     position: relative;
+    display: flow-root;
 }
 
 .single .wp-block-post-content p {
@@ -629,6 +630,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 }
 
 .ihn-story-sharing {
+    clear: both;
     margin-top: 3rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--color-accent);
