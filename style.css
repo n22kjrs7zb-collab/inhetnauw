@@ -11,8 +11,8 @@ Version: 1.0
 
 :root {
     --color-bg:           #fff;
-    --color-card-bg:      #ebe6dc;
-    --color-uitspraak-bg: #2f4a7a;
+    --color-card-bg:      #e8e8e8;
+    --color-uitspraak-bg: #555555;
     --color-text:         #1c1c1c;
     --color-accent:       #2f4a7a;
     --color-btn:          #2f4a7a;
@@ -20,7 +20,7 @@ Version: 1.0
 
 html[data-theme="dark"] {
     --color-bg:           #1c1c1c;
-    --color-card-bg:      #2a2a2a;
+    --color-card-bg:      #3a3a3a;
     --color-uitspraak-bg: #1b2a40;
     --color-text:         #e8e0d0;
     --color-accent:       #2563EB;
@@ -30,7 +30,7 @@ html[data-theme="dark"] {
 @media (prefers-color-scheme: dark) {
     html:not([data-theme="light"]) {
         --color-bg:           #1c1c1c;
-        --color-card-bg:      #2a2a2a;
+        --color-card-bg:      #3a3a3a;
         --color-uitspraak-bg: #1b2a40;
         --color-text:         #e8e0d0;
         --color-accent:       #2563EB;
@@ -401,19 +401,19 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 }
 
 .ihn-verhaal.ihn-samenvatting-tegel-achtergrond-pagina {
-    background-color: #fff;
+    background-color: #e8e8e8;
 }
 
 .ihn-verhaal.ihn-samenvatting-tegel-achtergrond-kaart {
-    background-color: #ebe6dc;
+    background-color: #e8e8e8;
 }
 
 .ihn-verhaal.ihn-samenvatting-tegel-achtergrond-marine {
-    background-color: #2f4a7a;
+    background-color: #555555;
 }
 
 .ihn-verhaal.ihn-samenvatting-tegel-achtergrond-inkt {
-    background-color: #1c1c1c;
+    background-color: #555555;
 }
 
 .ihn-verhalen-rij1 {
