@@ -1338,3 +1338,35 @@ Correctie om titel van vonnis juiste font te geven
     font-size: 1rem;
     line-height: 1.6;
 }
+
+/* ============================================
+   CONTACT FORMULIER - VERZEND KNOP
+   ============================================ */
+
+/* Verzend knop dezelfde stijl als Doneer knop */
+.wpcf7-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-btn);
+    color: #ffffff;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    width: auto;
+    min-width: 70px;
+    height: 26px;
+    border-radius: 12px;
+    transition: opacity 0.2s;
+    text-align: center;
+    line-height: 1.3;
+    padding: 0 1rem;
+    border: none;
+    cursor: pointer;
+}
+
+.wpcf7-submit:hover {
+    opacity: 0.85;
+}
