@@ -288,6 +288,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     border: 1px solid var(--color-accent);
     z-index: 1000;
     font-family: 'Source Sans 3', sans-serif;
+    box-shadow: 4px 8px 12px rgba(100, 100, 100, 0.6);
 }
 
 .ihn-nav-menu.is-open {
@@ -502,6 +503,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     overflow-y: auto;
     align-self: start;
     justify-self: start;
+    box-shadow: 4px 7px 12px rgba(100, 100, 100, 0.6);
 }
 
 .ihn-uitspraak-card h2,
