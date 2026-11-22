@@ -379,7 +379,7 @@ function ihn_verhaal_kaart($post_id, $nummer, $klasse) {
 function ihn_homepage_shortcode() {
     $verhalen = get_posts([
         'category_name'  => 'verhalen',
-        'posts_per_page' => 3,
+        'posts_per_page' => 8,
         'orderby'        => 'date',
         'order'          => 'DESC',
     ]);
@@ -393,31 +393,45 @@ function ihn_homepage_shortcode() {
     ob_start();
     ?>
     <div class="ihn-home-grid">
-        <div class="ihn-home-feature">
-        <?php if (!empty($verhalen)) :
-            echo ihn_verhaal_kaart(
-                $verhalen[0]->ID,
-                get_post_meta($verhalen[0]->ID, 'verhaal_nummer', true),
-                'ihn-verhaal-groot'
-            );
-        endif; ?>
+        <?php if (count($verhalen) > 0) : ?>
+        <div class="ihn-verhalen-rij1">
+            <?php for ($i = 0; $i < min(2, count($verhalen)); $i++) {
+                echo ihn_verhaal_kaart(
+                    $verhalen[$i]->ID,
+                    get_post_meta($verhalen[$i]->ID, 'verhaal_nummer', true),
+                    'ihn-verhaal-2'
+                );
+            } ?>
 
-        <?php if (!empty($uitspraak)) : $u = $uitspraak[0]; ?>
-        <div class="ihn-uitspraak-card">
-            <div class="uitspraak-label">De uitspraak</div>
-            <div class="uitspraak-content">
-                <?php echo apply_filters('the_content', $u->post_content); ?>
+            <?php if (!empty($uitspraak)) : $u = $uitspraak[0]; ?>
+            <div class="ihn-uitspraak-card">
+                <div class="uitspraak-label">De uitspraak</div>
+                <div class="uitspraak-content">
+                    <?php echo apply_filters('the_content', $u->post_content); ?>
+                </div>
+                <p class="ihn-uitspraak-meer">
+                    <a href="<?php echo esc_url(home_url('/de-uitspraak')); ?>">Lees meer uitspraken</a>
+                </p>
             </div>
-            <p class="ihn-uitspraak-meer">
-                <a href="<?php echo esc_url(home_url('/de-uitspraak')); ?>">Lees meer uitspraken</a>
-            </p>
+            <?php endif; ?>
         </div>
         <?php endif; ?>
-        </div>
 
-        <?php if (count($verhalen) > 1) : ?>
+        <?php if (count($verhalen) > 2) : ?>
         <div class="ihn-verhalen-rij2">
-            <?php for ($i = 1; $i < count($verhalen); $i++) {
+            <?php for ($i = 2; $i < min(5, count($verhalen)); $i++) {
+                echo ihn_verhaal_kaart(
+                    $verhalen[$i]->ID,
+                    get_post_meta($verhalen[$i]->ID, 'verhaal_nummer', true),
+                    'ihn-verhaal-2'
+                );
+            } ?>
+        </div>
+        <?php endif; ?>
+
+        <?php if (count($verhalen) > 5) : ?>
+        <div class="ihn-verhalen-rij3">
+            <?php for ($i = 5; $i < count($verhalen); $i++) {
                 echo ihn_verhaal_kaart(
                     $verhalen[$i]->ID,
                     get_post_meta($verhalen[$i]->ID, 'verhaal_nummer', true),
@@ -783,7 +797,7 @@ function ihn_gerelateerde_verhalen() {
     
     $verhalen = get_posts([
         'category_name'  => 'verhalen',
-        'posts_per_page' => 6,
+        'posts_per_page' => 9,
         'orderby'        => 'date',
         'order'          => 'DESC',
         'exclude'        => $current_post_id,
