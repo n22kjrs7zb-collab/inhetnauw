@@ -838,7 +838,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 }
 
 .single.category-verhalen .wp-block-post-content .ihn-vonnis-kader {
-    margin-right: -3.15rem;
+    margin-right: -8.3rem;
 }
 
 /* ============================================
@@ -904,7 +904,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     border: 1px solid var(--color-accent);
     border-radius: 8px;
     padding: 1.5rem;
-    margin: 0 -3rem 1.5rem 1.5rem;
+    margin: 0 -8rem 1.5rem 1.5rem;
     background-color: rgba(37, 99, 235, 0.04);
     opacity: 0.95;
     clear: right;
@@ -912,7 +912,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 }
 
 .ihn-vonnis-kader h3 {
-    font-size: 1.1rem;
+    font-size: 1.5rem;
     font-weight: 700;
     margin: 0 0 1rem 0;
     color: var(--color-text);
@@ -924,12 +924,21 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     line-height: 1.75;
 }
 
+.ihn-vonnis-kader p:first-of-type {
+    font-weight: 700;
+}
+
 .ihn-vonnis-kader p:last-child {
     margin-bottom: 0;
 }
 
 .single.category-verhalen .wp-block-post-content .ihn-vonnis-kader p {
     font-family: 'Source Sans 3', sans-serif;
+}
+
+.single.category-verhalen .wp-block-post-content .ihn-vonnis-kader p:first-of-type,
+.single .ihn-vonnis-kader p:first-of-type {
+    font-weight: 700 !important;
 }
 
 /* ============================================
@@ -1196,6 +1205,7 @@ Correctie om titel van vonnis juiste font te geven
 .single .ihn-vonnis-kader h3,
 .single .ihn-vonnis-kader .wp-block-heading {
     font-family: 'EB Garamond', Georgia, serif !important;
+    font-size: 1.4rem !important;
 }
 
 /* Submenu "Kleine lettertjes" */
