@@ -734,6 +734,11 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     gap: 1rem;
 }
 
+.ihn-story-sharing-buttons .ihn-doneer-btn {
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
 .ihn-story-sharing-buttons .ihn-social-link {
     width: 1.5rem;
     height: 1.5rem;

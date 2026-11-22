@@ -349,6 +349,7 @@ add_filter('the_content', function ($content) {
                aria-label="Deel via iMessage" title="iMessage">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-5.5a7.5 7.5 0 1 1 17-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="11.5" r="1" fill="currentColor"/><circle cx="12.5" cy="11.5" r="1" fill="currentColor"/><circle cx="17" cy="11.5" r="1" fill="currentColor"/></svg>
             </a>
+            <a href="<?php echo esc_url(home_url('/doneer')); ?>" class="ihn-doneer-btn">Doneer</a>
         </div>
         <p class="ihn-story-sharing-status" aria-live="polite"></p>
     </nav>
@@ -447,7 +448,7 @@ function ihn_homepage_shortcode() {
 }
 
 function ihn_archief_link() {
-    return '<p class="ihn-archief-link"><a href="' . esc_url(home_url('/artikelen')) . '">Lees alle verhalen in het archief</a></p>';
+    return '<p class="ihn-archief-link"><a href="' . esc_url(home_url('/artikelen')) . '">Duik in meer verhalen...</a></p>';
 }
 
 // Verhalen: alleen titels met links
@@ -844,6 +845,18 @@ add_action('wp_footer', function () {
         </script>
         <?php
     }
+});
+
+// Vervang "Stuur een bericht" door "Contact" in de footer via JavaScript
+add_action('wp_footer', function() {
+    echo '<script>document.addEventListener("DOMContentLoaded", function() {
+        var links = document.querySelectorAll(".ihn-footer-contact-link");
+        links.forEach(function(link) {
+            if (link.textContent.includes("Stuur een bericht")) {
+                link.textContent = link.textContent.replace("Stuur een bericht", "Contact");
+            }
+        });
+    });</script>';
 });
 
 add_action('init', function () {
