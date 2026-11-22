@@ -50,6 +50,13 @@ body {
     height: auto;
 }
 
+/* Zorgt dat paginatitels en inhoud de juiste tekstkleur hebben in dark mode */
+.wp-block-post-title,
+main h1,
+main h2 {
+    color: var(--color-text) !important;
+}
+
 .ihn-logo path {
     fill: currentColor;
 }
