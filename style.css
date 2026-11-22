@@ -870,7 +870,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     margin-top: 0;
     margin-bottom: 1.5rem;
     border: none !important;
-    border-left: 3px solid var(--color-accent) !important;
+    border-left: 6px solid var(--color-accent) !important;
     padding: 0.5rem 2rem 0.5rem 1.25rem !important;
     text-align: left !important;
     box-sizing: border-box;
