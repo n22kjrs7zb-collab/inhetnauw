@@ -978,6 +978,10 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     color: var(--color-text) !important;
 }
 
+.ihn-gerelateerde .ihn-archief-link {
+    font-size: 1.5rem;
+}
+
 .ihn-gerelateerde-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

@@ -466,7 +466,7 @@ function ihn_homepage_shortcode() {
 }
 
 function ihn_archief_link() {
-    return '<p class="ihn-archief-link"><a href="' . esc_url(home_url('/artikelen')) . '">Duik in meer verhalen...</a></p>';
+    return '<p class="ihn-archief-link"><a href="' . esc_url(home_url('/artikelen')) . '">Duik in meer verhalen</a></p>';
 }
 
 // Verhalen: alleen titels met links
