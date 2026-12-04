@@ -178,6 +178,10 @@ header.ihn-header:not(.wp-block-group) * {
     flex-direction: column;
     align-items: center;
     gap: 0.1rem;
+    /* 6rem margin verschuift het blok 3rem naar rechts in de gecentreerde
+       flex-kolom; bewust geen transform, zodat de absoluut gepositioneerde
+       trigger-warning zijn containing block in de header houdt. */
+    margin-left: 6rem;
 }
 
 .ihn-doneer-pre {
@@ -418,24 +422,21 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 
 .ihn-verhalen-rij1 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 2.5rem;
     align-items: start;
 }
 
 .ihn-verhalen-rij1 > .ihn-uitspraak-card {
+    grid-column: 2;
+    grid-row: 1;
     position: relative;
-    grid-column: auto;
-    grid-row: auto;
-    width: calc(100% + 10rem);
-    max-width: none;
+    width: 100%;
     min-height: 180px;
     height: auto;
-    top: 3.75rem;
-    left: -3rem;
     margin: 0;
     z-index: 2;
-    transform: none;
+    transform: translateY(3rem) translateX(1.25rem);
 }
 
 .ihn-verhaal-groot {
@@ -443,6 +444,13 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     grid-row: 1;
     min-height: 280px;
     font-size: 1.1rem;
+    align-self: stretch;
+}
+
+.ihn-verhaal-rij1-enige {
+    grid-column: 1;
+    min-height: 234px;
+    font-size: 0.95rem;
     align-self: stretch;
 }
 
@@ -476,30 +484,27 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     overflow: hidden;
 }
 
-.ihn-home-grid > .ihn-uitspraak-card {
-    grid-row: auto !important;
-    position: relative;
-    top: auto;
-    width: 100%;
-    max-width: 860px;
-    justify-self: center;
-    transform: none;
+/* Hoofd-tegel: net zo hoog als De Uitspraak, bovenrand blijft, onderrand zakt */
+.ihn-verhalen-rij1 > .ihn-verhaal-rij1-enige {
+    height: auto;
+    min-height: 0;
+    align-self: stretch;
 }
+
+
 
 /* ============================================
    UITSPRAAK KADER
    ============================================ */
 
 .ihn-uitspraak-card {
-    grid-column: 3;
+    grid-column: 2;
     grid-row: 1;
-    position: absolute;
     z-index: 2;
-    top: 40%;
-    width: 220%;
+    width: 100%;
     height: auto;
     padding: 1rem;
-    margin: 0 0 -3px;
+    margin: 0;
     border-radius: 20px;
     background-color: var(--color-uitspraak-bg);
     color: #e8e0d0;
@@ -576,10 +581,14 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
         grid-template-columns: 1fr;
     }
 
+    .ihn-verhaal-rij1-enige {
+        grid-column: 1;
+    }
+
     .ihn-verhalen-rij1 > .ihn-uitspraak-card {
-        width: 100%;
-        top: 0;
-        left: 0;
+        grid-column: 1;
+        grid-row: 2;
+        transform: none;
     }
 }
 

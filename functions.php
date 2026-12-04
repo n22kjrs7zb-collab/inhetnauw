@@ -396,11 +396,11 @@ function ihn_homepage_shortcode() {
     <div class="ihn-home-grid">
         <?php if (count($verhalen) > 0) : ?>
         <div class="ihn-verhalen-rij1">
-            <?php for ($i = 0; $i < min(2, count($verhalen)); $i++) {
+            <?php for ($i = 0; $i < min(1, count($verhalen)); $i++) {
                 echo ihn_verhaal_kaart(
                     $verhalen[$i]->ID,
                     get_post_meta($verhalen[$i]->ID, 'verhaal_nummer', true),
-                    'ihn-verhaal-2'
+                    'ihn-verhaal-rij1-enige'
                 );
             } ?>
 
