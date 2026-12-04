@@ -253,6 +253,24 @@ function ihn_samenvatting_opslaan($post_id) {
 }
 add_action('save_post_post', 'ihn_samenvatting_opslaan');
 
+// ============================================
+// HERBRUIKBAAR DONEER-BLOK
+// Gebruikt in de header en direct onder verhalen,
+// zodat beide er exact hetzelfde uitzien.
+// ============================================
+
+function ihn_doneer_blok() {
+    ob_start();
+    ?>
+    <div class="ihn-doneer-wrap">
+        <span class="ihn-doneer-pre">Lezen</span>
+        <span class="ihn-doneer-pre">Meeleven</span>
+        <a href="<?php echo esc_url(home_url('/doneer')); ?>" class="ihn-doneer-btn">Bijdragen</a>
+    </div>
+    <?php
+    return ob_get_clean();
+}
+
 function ihn_logo_svg() {
     $pad = get_theme_file_path('assets/images/logo-inline.svg.php');
     if (!file_exists($pad)) {
@@ -323,6 +341,7 @@ add_filter('the_content', function ($content) {
 
     ob_start();
     ?>
+    <div class="ihn-story-doneer"><?php echo ihn_doneer_blok(); ?></div>
     <nav class="ihn-story-sharing" aria-label="Deel dit verhaal">
         <p class="ihn-story-sharing-title">Deel dit verhaal</p>
         <div class="ihn-story-sharing-buttons">
@@ -349,7 +368,6 @@ add_filter('the_content', function ($content) {
                aria-label="Deel via iMessage" title="iMessage">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-5.5a7.5 7.5 0 1 1 17-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="8" cy="11.5" r="1" fill="currentColor"/><circle cx="12.5" cy="11.5" r="1" fill="currentColor"/><circle cx="17" cy="11.5" r="1" fill="currentColor"/></svg>
             </a>
-            <a href="<?php echo esc_url(home_url('/doneer')); ?>" class="ihn-doneer-btn">Doneer</a>
         </div>
         <p class="ihn-story-sharing-status" aria-live="polite"></p>
     </nav>
@@ -783,6 +801,12 @@ add_filter('render_block', function ($block_content, $block) {
         || ($block['attrs']['slug'] ?? '') !== 'header') {
         return $block_content;
     }
+
+    $block_content = str_replace(
+        '<div class="ihn-header-center"></div>',
+        '<div class="ihn-header-center">' . ihn_doneer_blok() . '</div>',
+        $block_content
+    );
 
     return preg_replace(
         '/(<a\b(?=[^>]*\bhref=["\']\/artikelen["\'])[^>]*>).*?(<\/a>)/is',

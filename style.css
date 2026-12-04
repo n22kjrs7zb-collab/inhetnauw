@@ -178,9 +178,12 @@ header.ihn-header:not(.wp-block-group) * {
     flex-direction: column;
     align-items: center;
     gap: 0.1rem;
-    /* 6rem margin verschuift het blok 3rem naar rechts in de gecentreerde
-       flex-kolom; bewust geen transform, zodat de absoluut gepositioneerde
-       trigger-warning zijn containing block in de header houdt. */
+}
+
+/* 6rem margin verschuift het blok 3rem naar rechts in de gecentreerde
+   flex-kolom; bewust geen transform, zodat de absoluut gepositioneerde
+   trigger-warning zijn containing block in de header houdt. */
+header.ihn-header:not(.wp-block-group) .ihn-doneer-wrap {
     margin-left: 6rem;
 }
 
@@ -747,9 +750,11 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     gap: 1rem;
 }
 
-.ihn-story-sharing-buttons .ihn-doneer-btn {
-    margin-left: auto;
-    flex-shrink: 0;
+/* Doneer-blok direct onder het verhaal */
+.ihn-story-doneer {
+    display: flex;
+    justify-content: center;
+    margin-top: 2rem;
 }
 
 .ihn-story-sharing-buttons .ihn-social-link {
