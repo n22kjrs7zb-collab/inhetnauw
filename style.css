@@ -136,7 +136,7 @@ header.ihn-header:not(.wp-block-group) {
     padding-bottom: 1rem;
     padding-left: max(1rem, calc((100% - 800px) / 2));
     padding-right: max(1rem, calc((100% - 800px) / 2));
-    border-bottom: 1px solid var(--color-accent);
+    border-bottom: 4px solid var(--color-accent);
     position: relative;
 }
 
@@ -1007,7 +1007,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
    ============================================ */
 
 .ihn-footer {
-    border-top: 1px solid var(--color-accent);
+    border-top: 4px solid var(--color-accent);
     padding-top: 2rem;
     padding-bottom: 2rem;
     padding-left: 4rem;
