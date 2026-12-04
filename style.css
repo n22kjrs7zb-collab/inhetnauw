@@ -725,11 +725,8 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 }
 
 .single .wp-block-post-content p {
-    margin-bottom: 1.5em;
-}
-
-.single.category-verhalen .wp-block-post-content p {
-    margin-bottom: 1.0em;
+    margin-top: 0;
+    margin-bottom: 0.5em;
 }
 
 .ihn-story-sharing {
