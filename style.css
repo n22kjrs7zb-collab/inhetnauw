@@ -724,9 +724,30 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     display: flow-root;
 }
 
-.single .wp-block-post-content p {
+/* Witregel en regeleinde-ruimte alleen in verhalen-artikelen */
+.single.category-verhalen .wp-block-post-content p {
+    margin-top: 1.0em;
+}
+
+/* Regeleinde (<br>, Shift+Enter): kleine extra ruimte in plaats van
+   de kale regelhoogte. Een br heeft normaal geen doos en dus geen
+   marge; als block krijgt hij die wel. */
+.single.category-verhalen .wp-block-post-content p br {
+    content: "";
+    display: block;
+    margin-top: 0.35em;
+}
+
+/* Uitzondering: in het vonnis-kader gelden de oorspronkelijke
+   afstanden (geen 1.0em-witregel, geen br-ruimte). */
+.single.category-verhalen .wp-block-post-content .ihn-vonnis-kader p {
+    margin-top: 0.75rem;
+}
+
+.single.category-verhalen .wp-block-post-content .ihn-vonnis-kader p br {
+    content: normal;
+    display: inline;
     margin-top: 0;
-    margin-bottom: 0.5em;
 }
 
 .ihn-story-sharing {
