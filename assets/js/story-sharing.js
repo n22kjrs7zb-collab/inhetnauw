@@ -41,7 +41,7 @@ async function createStoryImage(story) {
     }
 
     canvas.width = 1080;
-    canvas.height = 1080;
+    canvas.height = 1350;
 
     var rootStyle = getComputedStyle(document.documentElement);
     var pageBackground = rootStyle.getPropertyValue('--color-bg').trim() || '#f0ece4';
