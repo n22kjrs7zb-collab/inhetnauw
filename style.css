@@ -44,6 +44,7 @@ html[data-theme="dark"] {
 body {
     background-color: var(--color-bg);
     color: var(--color-text);
+    overflow-x: clip;
 }
 
 .ihn-logo {
@@ -437,12 +438,13 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     grid-column: 2;
     grid-row: 1;
     position: relative;
-    width: 100%;
+    width: auto;
     min-height: 180px;
     height: auto;
-    margin: 0;
+    margin: 0 -14rem 0 -3rem;
+    justify-self: stretch;
     z-index: 2;
-    transform: translateY(3rem) translateX(1.25rem);
+    transform: translateY(3rem);
 }
 
 .ihn-verhaal-groot {
@@ -594,6 +596,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     .ihn-verhalen-rij1 > .ihn-uitspraak-card {
         grid-column: 1;
         grid-row: 2;
+        margin: 0;
         transform: none;
     }
 }
