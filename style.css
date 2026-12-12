@@ -13,7 +13,8 @@ Version: 1.0
     --color-bg:           #fff;
     --color-card-bg:      #e8e8e8;
     --color-tegel-bg:     #f5f5f5;
-    --color-uitspraak-bg: #555555;
+    --color-uitspraak-bg: #eeeeea;
+    --color-uitspraak-text: #1c1c1c;
     --color-text:         #1c1c1c;
     --color-accent:       #2f4a7a;
     --color-btn:          #2f4a7a;
@@ -23,7 +24,8 @@ html[data-theme="dark"] {
     --color-bg:           #1c1c1c;
     --color-card-bg:      #3a3a3a;
     --color-tegel-bg:     #262626;
-    --color-uitspraak-bg: #1b2a40;
+    --color-uitspraak-bg: #2d2b2a;
+    --color-uitspraak-text: #e8e0d0;
     --color-text:         #e8e0d0;
     --color-accent:       #2563EB;
     --color-btn:          #2563EB;
@@ -34,7 +36,8 @@ html[data-theme="dark"] {
         --color-bg:           #1c1c1c;
         --color-card-bg:      #3a3a3a;
         --color-tegel-bg:     #262626;
-        --color-uitspraak-bg: #1b2a40;
+        --color-uitspraak-bg: #2d2b2a;
+        --color-uitspraak-text: #e8e0d0;
         --color-text:         #e8e0d0;
         --color-accent:       #2563EB;
         --color-btn:          #2563EB;
@@ -442,12 +445,12 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     position: relative;
     width: auto;
     min-height: 180px;
-    height: auto;
-    aspect-ratio: 4 / 5;
-    margin: 0 -4rem 0 -3rem;
+    height: 34rem;
+    aspect-ratio: auto;
+    margin: 0 -11rem 0 -3rem;
     justify-self: stretch;
     z-index: 2;
-    transform: translateY(3rem);
+    transform: translateY(7rem);
 }
 
 .ihn-verhaal-groot {
@@ -499,8 +502,11 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 .ihn-verhalen-rij1 > .ihn-verhaal-rij1-enige {
     height: auto;
     min-height: 0;
+    width: 80%;
     aspect-ratio: 4 / 5;
-    align-self: stretch;
+    align-self: start;
+    position: relative;
+    left: 2rem;
 }
 
 
@@ -514,13 +520,14 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     grid-row: 1;
     z-index: 2;
     width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
+    height: 20rem !important;
+    aspect-ratio: auto;
+    min-height: 34rem;
     padding: 1rem;
     margin: 0;
     border-radius: 20px;
     background-color: var(--color-uitspraak-bg);
-    color: #e8e0d0;
+    color: var(--color-uitspraak-text);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -534,7 +541,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 .ihn-uitspraak-card h2,
 .ihn-uitspraak-card .wp-block-post-title,
 .ihn-uitspraak-card p {
-    color: #e8e0d0;
+    color: var(--color-uitspraak-text);
 }
 
 .uitspraak-label {
@@ -1153,6 +1160,10 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     text-align: center;
     font-family: 'Source Sans 3', sans-serif;
     font-size: 1.1rem;
+}
+
+.ihn-home-grid + .ihn-archief-link {
+    font-size: 1.5rem;
 }
 
 .ihn-archief-link a,
