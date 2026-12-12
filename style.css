@@ -1353,6 +1353,7 @@ Correctie om titel van vonnis juiste font te geven
 .single .ihn-vonnis-kader .wp-block-heading {
     font-family: 'EB Garamond', Georgia, serif !important;
     font-size: 1.75rem !important;
+    text-transform: uppercase;
 }
 
 /* Submenu "Kleine lettertjes" */

@@ -840,11 +840,15 @@ function ihn_gerelateerde_verhalen() {
             <?php
             $tegelkleur = ihn_samenvatting_tegel_achtergrond($post->ID);
             $tegelkleur_klasse = $tegelkleur !== '' ? ' ihn-samenvatting-tegel-achtergrond-' . $tegelkleur : '';
+            $tegel_titel = get_the_title($post->ID);
+            if (strcasecmp(trim($tegel_titel), 'het vonnis') === 0) {
+                $tegel_titel = mb_strtoupper($tegel_titel, 'UTF-8');
+            }
             ?>
             <div class="ihn-verhaal ihn-verhaal-2<?php echo esc_attr($tegelkleur_klasse); ?>">
                 <div class="verhaal-excerpt"><?php echo ihn_samenvatting($post->ID); ?></div>
                 <p class="verhaal-lees-verder">
-                    Lees <a href="<?php echo esc_url(get_permalink($post->ID)); ?>"><em><?php echo esc_html(get_the_title($post->ID)); ?></em></a>
+                    Lees <a href="<?php echo esc_url(get_permalink($post->ID)); ?>"><em><?php echo esc_html($tegel_titel); ?></em></a>
                 </p>
             </div>
             <?php endforeach; wp_reset_postdata(); ?>
