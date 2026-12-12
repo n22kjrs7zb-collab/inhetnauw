@@ -411,6 +411,7 @@ function ihn_homepage_shortcode() {
 
     ob_start();
     ?>
+    <div class="ihn-home-announcement">Elke week iets nieuws: Een verhaal of DE UITSPRAAK</div>
     <div class="ihn-home-grid">
         <?php if (count($verhalen) > 0) : ?>
         <div class="ihn-verhalen-rij1">
