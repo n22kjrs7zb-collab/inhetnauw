@@ -17,6 +17,63 @@ add_action('wp_head', function () {
     <?php
 }, 1);
 
+// Installeerbare mobiele weergave. Alle pagina's blijven rechtstreeks van de site laden.
+function ihn_pwa_icon_url() {
+    $uploads = wp_get_upload_dir();
+    return trailingslashit($uploads['baseurl']) . '2026/12/favicon-512.png';
+}
+
+add_filter('query_vars', function ($vars) {
+    $vars[] = 'ihn_manifest';
+    return $vars;
+});
+
+add_action('template_redirect', function () {
+    if ((string) get_query_var('ihn_manifest') !== '1') {
+        return;
+    }
+
+    $home = home_url('/');
+    $manifest = [
+        'name' => get_bloginfo('name'),
+        'short_name' => get_bloginfo('name'),
+        'id' => $home,
+        'start_url' => $home,
+        'scope' => $home,
+        'display' => 'standalone',
+        'background_color' => '#ffffff',
+        'theme_color' => '#ffffff',
+        'icons' => [
+            [
+                'src' => get_theme_file_uri('assets/images/pwa-icon-192.png'),
+                'sizes' => '192x192',
+                'type' => 'image/png',
+            ],
+            [
+                'src' => ihn_pwa_icon_url(),
+                'sizes' => '512x512',
+                'type' => 'image/png',
+            ],
+        ],
+    ];
+
+    nocache_headers();
+    header('Content-Type: application/manifest+json; charset=UTF-8');
+    echo wp_json_encode($manifest, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+    exit;
+}, 0);
+
+add_action('wp_head', function () {
+    $manifest_url = add_query_arg('ihn_manifest', '1', home_url('/'));
+    ?>
+    <link rel="manifest" href="<?php echo esc_url($manifest_url); ?>">
+    <link rel="apple-touch-icon" href="<?php echo esc_url(ihn_pwa_icon_url()); ?>">
+    <meta name="theme-color" content="#ffffff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <?php
+}, 100);
+
 
 // ============================================
 // SCRIPTS EN STIJLEN LADEN
