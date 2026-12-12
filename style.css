@@ -496,10 +496,11 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     position: relative;
     z-index: 3;
 
-    @media (max-width: 900px) {
+    @media (max-width: 1100px) {
         margin-left: 2rem;
         margin-right: 0;
         width: 80%;
+        max-width: 420px;
     }
 }
 
@@ -515,7 +516,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     box-sizing: border-box;
     align-items: start;
 
-    @media (max-width: 900px) {
+    @media (max-width: 1100px) {
         margin-top: 1.5rem;
         gap: 1.5rem;
     }
@@ -559,8 +560,8 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     gap: 2.5rem;
     align-items: start;
 
-    @media (min-width: 901px) { container-type: inline-size; }
-    @media (max-width: 900px) {
+    @media (min-width: 1101px) { container-type: inline-size; }
+    @media (max-width: 1100px) {
         grid-template-columns: 1fr;
     }
 }
@@ -578,7 +579,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     z-index: 2;
     transform: translateY(7rem);
 
-    @media (max-width: 900px) {
+    @media (max-width: 1100px) {
         grid-column: 1;
         grid-row: 2;
         margin: 0;
@@ -609,24 +610,30 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 }
 
 .ihn-verhalen-rij2 {
-    /* Overige verhalen: drie kolommen, op mobiel gestapeld. */
+    /* Verhaaltegels: drie, twee en één kolom met een flexibele tussenruimte. */
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(0.75rem, 2vw, 1.5rem);
+    row-gap: 1.5rem;
     align-items: start;
+    justify-content: center;
 
     @media (min-width: 901px) { container-type: inline-size; }
-    @media (max-width: 900px) { grid-template-columns: 1fr; }
+    @media (max-width: 900px) { grid-template-columns: repeat(2, minmax(0, 270px)); }
+    @media (max-width: 600px) { grid-template-columns: minmax(0, 270px); }
 }
 
 .ihn-verhalen-rij3 {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(0.75rem, 2vw, 1.5rem);
+    row-gap: 1.5rem;
     align-items: start;
+    justify-content: center;
 
     @media (min-width: 901px) { container-type: inline-size; }
-    @media (max-width: 900px) { grid-template-columns: 1fr; }
+    @media (max-width: 900px) { grid-template-columns: repeat(2, minmax(0, 270px)); }
+    @media (max-width: 600px) { grid-template-columns: minmax(0, 270px); }
 }
 
 .ihn-verhalen-rij1 > .ihn-verhaal,
@@ -637,18 +644,20 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     aspect-ratio: 4 / 5;
     overflow: hidden;
 
-    @media (max-width: 900px) {
+    @media (max-width: 1100px) {
         min-height: 0;
-        aspect-ratio: auto;
     }
 }
 
 .ihn-verhalen-rij2 > .ihn-verhaal,
 .ihn-verhalen-rij3 > .ihn-verhaal {
     /* Vaste 4:5-hoogte voorkomt verspringen na resizen. */
+    max-width: 270px;
+    justify-self: center;
     @media (min-width: 901px) {
-        height: calc((100cqw - 3rem) * 5 / 12);
+        height: min(337.5px, calc((100cqw - 2 * clamp(0.75rem, 2vw, 1.5rem)) * 5 / 12));
     }
+    @media (max-width: 600px) { aspect-ratio: auto; }
 }
 
 /* Hoofd-tegel: net zo hoog als De Uitspraak, bovenrand blijft, onderrand zakt */
@@ -656,13 +665,14 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     height: auto;
     min-height: 0;
     width: 80%;
+    max-width: 420px;
     aspect-ratio: 4 / 5;
     align-self: start;
     position: relative;
     left: 2rem;
 
-    @media (min-width: 901px) { height: calc(50cqw + 2.25rem); }
-    @media (max-width: 900px) { grid-column: 1; }
+    @media (min-width: 1101px) { height: min(525px, calc(50cqw + 2.25rem)); }
+    @media (max-width: 1100px) { grid-column: 1; aspect-ratio: auto; }
 }
 
 /* ============================================
@@ -1195,19 +1205,30 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 }
 
 .ihn-gerelateerde-grid {
+    /* Drie, twee en één kolom zonder dat losse tegels uitrekken. */
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: clamp(0.75rem, 2vw, 1.5rem);
+    row-gap: 1.5rem;
     max-width: 860px;
     margin: 0 auto;
     width: 100%;
+    justify-content: center;
 
-    @media (max-width: 900px) { grid-template-columns: 1fr; }
+    @media (max-width: 900px) {
+        grid-template-columns: repeat(2, minmax(0, 270px));
+    }
+    @media (max-width: 600px) {
+        grid-template-columns: minmax(0, 270px);
+    }
 }
 
 .ihn-gerelateerde-grid > .ihn-verhaal {
     aspect-ratio: 4 / 5;
     height: auto;
+    width: 100%;
+    max-width: 270px;
+    justify-self: center;
 }
 
 /* ============================================

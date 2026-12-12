@@ -136,14 +136,19 @@ Verhaaltegel
   Ronding                     20px
   Verhouding                  4:5 waar van toepassing
 
-Homepage-verhaaltegels behouden boven 900px hun verhouding van 4:5 met een
-hoogte berekend uit de rijbreedte. Tot en met 900px volgt de hoogte de inhoud,
-zodat onder korte teksten geen lege tegelruimte overblijft. De afstand tussen
-verhaalrijen en tussen gestapelde verhaaltegels is 1.5rem. De Uitspraak behoudt
-zijn eigen hoogte en afstand.
+Op de homepage blijven de gewone verhaaltegels maximaal 270px breed: drie
+kolommen boven 900px, twee tot en met 900px en één tot en met 600px. De
+horizontale afstand varieert van 0.75rem tot 1.5rem; de verticale afstand
+blijft 1.5rem. De eerste verhaaltegel mag 420px breed worden en staat bij
+1100px of smaller op een eigen rij. De Uitspraak behoudt zijn eigen hoogte en
+afstand. Op brede schermen hebben verhaaltegels een verhouding van 4:5; bij
+één kolom volgen de tegels de hoogte van hun inhoud. De eerste tegel volgt op
+smallere schermen eveneens de hoogte van zijn inhoud.
 
-De gerelateerde-verhalen op een singlepagina gebruiken drie kolommen met een
-ruimte van 1.5rem. Op kleinere schermen vallen ze terug naar één kolom.
+De gerelateerde verhalen op een singlepagina gebruiken drie kolommen, bij
+900px of smaller twee en bij 600px of smaller één. De tegels zijn maximaal
+270px breed en blijven gecentreerd. De horizontale ruimte varieert van
+0.75rem tot 1.5rem; de verticale ruimte blijft 1.5rem.
 
 De achtergrondvarianten van tegels zijn:
   pagina/kaart                 #e8e8e8
