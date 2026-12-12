@@ -835,7 +835,6 @@ function ihn_gerelateerde_verhalen() {
     ob_start();
     ?>
     <div class="ihn-gerelateerde">
-        <h2>Meer verhalen</h2>
         <div class="ihn-gerelateerde-grid">
             <?php foreach ($verhalen as $post) : setup_postdata($post); ?>
             <?php
