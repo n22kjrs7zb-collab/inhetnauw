@@ -378,6 +378,11 @@ add_filter('the_content', function ($content) {
 
 // Eén verhaal-kaart: samenvatting en verwijzing (geen titel, geen nummer)
 function ihn_verhaal_kaart($post_id, $nummer, $klasse) {
+    if (!$post_id) {
+        return '<div class="ihn-verhaal ' . esc_attr($klasse) . '" aria-hidden="true"></div>';
+    }
+
+    $gepubliceerd = get_post_status($post_id) === 'publish';
     $tegelkleur = ihn_samenvatting_tegel_achtergrond($post_id);
     if ($tegelkleur !== '') {
         $klasse .= ' ihn-samenvatting-tegel-achtergrond-' . $tegelkleur;
@@ -388,20 +393,38 @@ function ihn_verhaal_kaart($post_id, $nummer, $klasse) {
     <div class="ihn-verhaal <?php echo esc_attr($klasse); ?>">
         <div class="verhaal-excerpt"><?php echo ihn_samenvatting($post_id); ?></div>
         <div class="verhaal-lees-verder">
-            Lees <a href="<?php echo esc_url(get_permalink($post_id)); ?>"><em><?php echo esc_html(get_the_title($post_id)); ?></em></a>
+            <?php if ($gepubliceerd) : ?>
+                Lees <a href="<?php echo esc_url(get_permalink($post_id)); ?>"><em><?php echo esc_html(get_the_title($post_id)); ?></em></a>
+            <?php else : ?>
+                Binnenkort <em><?php echo esc_html(get_the_title($post_id)); ?></em>
+            <?php endif; ?>
         </div>
     </div>
     <?php
     return ob_get_clean();
 }
 
-function ihn_homepage_shortcode() {
-    $verhalen = get_posts([
+function ihn_verhalen_voor_grid($aantal, $uitgesloten = []) {
+    $query = [
         'category_name'  => 'verhalen',
-        'posts_per_page' => 8,
+        'posts_per_page' => $aantal,
         'orderby'        => 'date',
         'order'          => 'DESC',
-    ]);
+        'exclude'        => $uitgesloten,
+    ];
+    $verhalen = get_posts($query + ['post_status' => 'publish']);
+    if (count($verhalen) < $aantal) {
+        $wachtend = get_posts(array_merge($query, [
+            'post_status'    => 'pending',
+            'posts_per_page' => $aantal - count($verhalen),
+        ]));
+        $verhalen = array_merge($verhalen, $wachtend);
+    }
+    return $verhalen;
+}
+
+function ihn_homepage_shortcode() {
+    $verhalen = ihn_verhalen_voor_grid(7);
     $uitspraak = get_posts([
         'category_name'  => 'uitspraak',
         'posts_per_page' => 1,
@@ -413,15 +436,8 @@ function ihn_homepage_shortcode() {
     ?>
     <div class="ihn-home-announcement">Elke week iets nieuws: Een verhaal of DE UITSPRAAK</div>
     <div class="ihn-home-grid">
-        <?php if (count($verhalen) > 0) : ?>
         <div class="ihn-verhalen-rij1">
-            <?php for ($i = 0; $i < min(1, count($verhalen)); $i++) {
-                echo ihn_verhaal_kaart(
-                    $verhalen[$i]->ID,
-                    get_post_meta($verhalen[$i]->ID, 'verhaal_nummer', true),
-                    'ihn-verhaal-rij1-enige'
-                );
-            } ?>
+            <?php echo ihn_verhaal_kaart($verhalen[0]->ID ?? null, null, 'ihn-verhaal-rij1-enige'); ?>
 
             <?php if (!empty($uitspraak)) : $u = $uitspraak[0]; ?>
             <div class="ihn-uitspraak-card">
@@ -435,31 +451,16 @@ function ihn_homepage_shortcode() {
             </div>
             <?php endif; ?>
         </div>
-        <?php endif; ?>
-
-        <?php if (count($verhalen) > 2) : ?>
         <div class="ihn-verhalen-rij2">
-            <?php for ($i = 2; $i < min(5, count($verhalen)); $i++) {
-                echo ihn_verhaal_kaart(
-                    $verhalen[$i]->ID,
-                    get_post_meta($verhalen[$i]->ID, 'verhaal_nummer', true),
-                    'ihn-verhaal-2'
-                );
+            <?php for ($i = 1; $i < 4; $i++) {
+                echo ihn_verhaal_kaart($verhalen[$i]->ID ?? null, null, 'ihn-verhaal-2');
             } ?>
         </div>
-        <?php endif; ?>
-
-        <?php if (count($verhalen) > 5) : ?>
         <div class="ihn-verhalen-rij3">
-            <?php for ($i = 5; $i < count($verhalen); $i++) {
-                echo ihn_verhaal_kaart(
-                    $verhalen[$i]->ID,
-                    get_post_meta($verhalen[$i]->ID, 'verhaal_nummer', true),
-                    'ihn-verhaal-2'
-                );
+            <?php for ($i = 4; $i < 7; $i++) {
+                echo ihn_verhaal_kaart($verhalen[$i]->ID ?? null, null, 'ihn-verhaal-2');
             } ?>
         </div>
-        <?php endif; ?>
     </div>
     <?php echo ihn_archief_link(); ?>
     <?php
@@ -820,24 +821,19 @@ add_filter('render_block', function ($block_content, $block) {
 
 function ihn_gerelateerde_verhalen() {
     $current_post_id = get_the_ID();
-    
-    $verhalen = get_posts([
-        'category_name'  => 'verhalen',
-        'posts_per_page' => 9,
-        'orderby'        => 'date',
-        'order'          => 'DESC',
-        'exclude'        => $current_post_id,
-    ]);
-
-    if (empty($verhalen)) {
-        return '';
-    }
+    $verhalen = ihn_verhalen_voor_grid(9, [$current_post_id]);
 
     ob_start();
     ?>
     <div class="ihn-gerelateerde">
         <div class="ihn-gerelateerde-grid">
-            <?php foreach ($verhalen as $post) : setup_postdata($post); ?>
+            <?php for ($i = 0; $i < 9; $i++) :
+                $post = $verhalen[$i] ?? null;
+                if (!$post) {
+                    echo ihn_verhaal_kaart(null, null, 'ihn-verhaal-2');
+                    continue;
+                }
+                setup_postdata($post); ?>
             <?php
             $tegelkleur = ihn_samenvatting_tegel_achtergrond($post->ID);
             $tegelkleur_klasse = $tegelkleur !== '' ? ' ihn-samenvatting-tegel-achtergrond-' . $tegelkleur : '';
@@ -849,10 +845,14 @@ function ihn_gerelateerde_verhalen() {
             <div class="ihn-verhaal ihn-verhaal-2<?php echo esc_attr($tegelkleur_klasse); ?>">
                 <div class="verhaal-excerpt"><?php echo ihn_samenvatting($post->ID); ?></div>
                 <p class="verhaal-lees-verder">
-                    Lees <a href="<?php echo esc_url(get_permalink($post->ID)); ?>"><em><?php echo esc_html($tegel_titel); ?></em></a>
+                    <?php if ($post->post_status === 'publish') : ?>
+                        Lees <a href="<?php echo esc_url(get_permalink($post->ID)); ?>"><em><?php echo esc_html($tegel_titel); ?></em></a>
+                    <?php else : ?>
+                        Binnenkort <em><?php echo esc_html($tegel_titel); ?></em>
+                    <?php endif; ?>
                 </p>
             </div>
-            <?php endforeach; wp_reset_postdata(); ?>
+            <?php endfor; wp_reset_postdata(); ?>
         </div>
         <?php echo ihn_archief_link(); ?>
     </div>

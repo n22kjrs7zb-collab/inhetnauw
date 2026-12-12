@@ -804,8 +804,8 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     text-decoration: underline;
 }
 
-.ihn-verhaal:hover .verhaal-excerpt,
-.ihn-verhaal:hover .verhaal-lees-verder,
+.ihn-verhaal:has(.verhaal-lees-verder a):hover .verhaal-excerpt,
+.ihn-verhaal:has(.verhaal-lees-verder a):hover .verhaal-lees-verder,
 .ihn-verhaal:focus-within .verhaal-excerpt,
 .ihn-verhaal:focus-within .verhaal-lees-verder {
     text-decoration: underline;
