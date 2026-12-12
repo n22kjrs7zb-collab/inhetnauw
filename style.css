@@ -1297,9 +1297,10 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 }
 
 .ihn-footer-socials::before {
-    content: "Vind in het nauw op";
+    content: "Vind In Het Nauw op";
     flex-basis: 100%;
     font-weight: 700;
+    font-size: 0.97rem;
 }
 
 .ihn-social-link {

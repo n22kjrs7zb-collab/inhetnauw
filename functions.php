@@ -908,6 +908,15 @@ add_filter('render_block', function ($block_content, $block) {
     }, $block_content);
 }, 10, 2);
 
+// Verwijder de punt achter de naam in de copyrighttekst van de footer.
+add_filter('render_block', function ($block_content, $block) {
+    if (strpos($block_content, 'ihn-copyright') === false) {
+        return $block_content;
+    }
+
+    return str_replace('In Het Nauw.', 'In Het Nauw', $block_content);
+}, 10, 2);
+
 // Vervang "Stuur een bericht" door "Contact" in de footer via JavaScript
 add_action('wp_footer', function() {
     echo '<script>document.addEventListener("DOMContentLoaded", function() {
