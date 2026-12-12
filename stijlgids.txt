@@ -1,0 +1,204 @@
+STIJLGIDS — IN HET NAUW
+========================
+
+Dit document beschrijft de visuele basis van de WordPress-template. De bron van
+waarheid voor de implementatie blijft style.css.
+
+
+1. KLEUREN
+----------
+
+Lichte weergave
+  Achtergrond                 #ffffff
+  Kaart-/menu-achtergrond     #e8e8e8
+  Tegelachtergrond            #f5f5f5
+  Achtergrond De Uitspraak   #eeeeea
+  Tekst De Uitspraak          #1c1c1c
+  Basistekst                  #1c1c1c
+  Accent                      #36558a
+  Knoppen                     volgt de accentkleur
+
+Donkere weergave
+  Achtergrond                 #1c1c1c
+  Kaart-/menu-achtergrond     #3a3a3a
+  Tegelachtergrond            #262626
+  Achtergrond De Uitspraak   #2d2b2a
+  Tekst De Uitspraak          #e8e0d0
+  Basistekst                  #e8e0d0
+  Accent                      #36558a
+  Knoppen                     volgt de accentkleur
+
+Aanvullende kleuren
+  Witte knoptekst             #ffffff
+  Tegelrand                   #000000
+  Schaduw                     rgba(100, 100, 100, 0.6)
+  Popup-overlay               rgba(0, 0, 0, 0.5)
+
+De donkere weergave kan expliciet worden ingesteld via data-theme="dark" of
+automatisch volgen via prefers-color-scheme. data-theme="light" voorkomt de
+automatische donkere weergave.
+
+
+2. TYPOGRAFIE
+-------------
+
+Basislettertype
+  Source Sans 3, sans-serif
+  Gebruikt voor lopende tekst, formulieren, footer en navigatie.
+
+Accentlettertype
+  EB Garamond, Georgia, serif
+  Gebruikt voor koppen, pullquotes, knoppen, labels, verhaalnummers en
+  bijzondere titels.
+
+Belangrijke tekstgroottes
+  Dropcap                      3.6em
+  Verhaaltekst op single       1.02rem
+  Verhaaltegeltekst            0.95rem / 1.1rem voor de hoofdtegel
+  Verhaalpagina-titel          2.6rem voor verhalen
+  Standaard single-titel       2rem
+  Titel vonnis-kader           1.75rem
+  Pullquote                    1.9rem
+  Copyright                    0.75rem
+
+
+3. VORM EN RONDING
+------------------
+
+  Verhaaltegels                border-radius: 20px
+  De Uitspraak-kaart           border-radius: 20px
+  Vonnis-kader                 border-radius: 8px
+  Donatieknop                  border-radius: 12px
+  Contactknop                 border-radius: 12px
+  Focusrand op tegel-links     border-radius: 20px
+  Kopieer-popup                border-radius: 12px
+  Verhaalnummers               rond (50%)
+
+Randen gebruiken doorgaans 1px solid var(--color-accent). De verhaaltegels
+hebben een zwarte rand van 1px.
+
+
+4. KNOPPEN EN BEDIENING
+-----------------------
+
+Donatieknop
+  Breedte                     70px
+  Hoogte                      26px
+  Lettergrootte               0.85rem
+  Padding                     0 0.8em
+  Ronding                     12px
+
+Contactknop
+  Minimale breedte            90px
+  Lettergrootte               0.9rem
+  Padding                     0.45em 1.1em
+  Ronding                     12px
+  Tekst                       horizontaal en verticaal gecentreerd
+
+Themawisselknop
+  Rand                        1px solid var(--color-accent)
+  Padding                     0.3em 0.7em
+  Lettergrootte               0.85rem
+
+Nieuwsbriefknop
+  Formulierbreedte            maximaal 240px
+  Lettergrootte               0.9rem
+  Padding                     0.45em 1em
+
+Hovertoestand van knoppen gebruikt meestal opacity: 0.85. Focus-toestanden
+gebruiken een accentkleurige outline van 2px.
+
+
+5. HEADER EN NAVIGATIE
+----------------------
+
+  Headerindeling              drie gridkolommen
+  Headeronderrand             4px accentkleur
+  Logo-/SVG-breedte           283.5px
+  Menu-paneelbreedte          220px
+  Menu-paneelrand             1px accentkleur
+  Hamburgerbreedte            26px
+  Hamburgerstreep             2px hoog
+  Ruimte tussen strepen       5px
+
+De header en bijzondere header-items gebruiken EB Garamond. Het menu gebruikt
+Source Sans 3.
+
+
+6. VERHAALTEGELS EN KAARTEN
+---------------------------
+
+Verhaaltegel
+  Padding                     1.75rem
+  Interne ruimte              0.75rem
+  Rand                       1px zwart
+  Ronding                     20px
+  Verhouding                  4:5 waar van toepassing
+
+De gerelateerde-verhalen op een singlepagina gebruiken drie kolommen met een
+ruimte van 1.5rem. Op kleinere schermen vallen ze terug naar één kolom.
+
+De achtergrondvarianten van tegels zijn:
+  pagina/kaart                 #e8e8e8
+  marine/inkt                 #555555
+
+De Uitspraak-kaart
+  Minimale hoogte              34rem
+  Hoogte                       20rem met !important
+  Padding                      1rem
+  Ronding                      20px
+  Schaduw                      4px 7px 12px rgba(100, 100, 100, 0.6)
+
+Vonnis-kader
+  Breedte                      45%
+  Padding                      1.5rem
+  Rand                         1px accentkleur
+  Ronding                      8px
+  Titel                        altijd kapitalen op single-verhaalpagina's
+
+
+7. VERHAALPAGINA EN FOOTER
+--------------------------
+
+Single-verhaalpagina
+  Maximale hoofdcontent        800px
+  Horizontale padding          1rem
+  Titelruimte                  0.9rem tussen nummer en titel
+  Deelknoppen                  1.5rem x 1.5rem
+
+Footer
+  Bovenrand                    4px accentkleur
+  Boven-/onderpadding          2rem
+  Horizontale padding          4rem
+  Gridruimte                   2rem
+  Social-kader                 190px breed, 1rem padding
+  Nieuwsbrief                  maximaal 240px breed
+  Copyright                    0.75rem, opacity 0.7
+
+Op desktop zijn nieuwsbrief, socials en contact verdeeld over drie
+gelijkwaardige kolommen. Nieuwsbrief staat links, socials gecentreerd en
+Contact rechts. Contact en copyright staan in dezelfde rechterkolom, met
+Contact boven de copyrighttekst.
+Op kleinere schermen wordt de footer teruggebracht naar twee kolommen en daarna
+naar één kolom.
+
+
+8. RESPONSIVE BREUKPUNTEN
+-------------------------
+
+  max-width: 1100px           leestijdlabel verbergen
+  max-width: 900px            grids naar één/twee kolommen, footer aangepast
+  max-width: 700px            mobiele singlepagina, header en footer
+  min-width: 901px            desktop-specifieke footerkolommen
+
+Mobiele nieuwsbriefvelden mogen de beschikbare breedte volledig benutten.
+
+
+9. ONDERHOUDSAFSPRAKEN
+-----------------------
+
+  Gebruik bestaande kleurvariabelen in plaats van nieuwe losse kleuren.
+  Voeg nieuwe componentregels toe bij de bijbehorende sectie.
+  Zet responsive uitzonderingen in de gezamenlijke responsive sectie.
+  Gebruik bestaande rondingen en typografische families voor nieuwe knoppen,
+  kaarten en panelen.

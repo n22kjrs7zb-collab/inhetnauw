@@ -1111,6 +1111,8 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
+    align-content: center;
+    align-self: stretch;
     width: 190px !important;
     max-width: 100%;
     box-sizing: border-box;
@@ -1142,6 +1144,8 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 .ihn-footer-newsletter {
     display: flex;
     flex-direction: column;
+    align-self: stretch;
+    justify-content: center;
     gap: 0.5rem;
     order: 1;
 }
@@ -1150,7 +1154,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    max-width: 320px;
+    max-width: 240px;
 }
 
 .ihn-newsletter-input {
@@ -1236,10 +1240,13 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     background-color: var(--color-btn);
     border: none;
     color: #ffffff;
-    padding: 0.3em 0.8em;
+    padding: 0.45em 1.1em;
     text-decoration: none;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
+    min-width: 90px;
     border-radius: 12px;
+    text-align: center;
+    line-height: 1.2;
     transition: opacity 0.2s;
 }
 
@@ -1298,7 +1305,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 }
 
 .ihn-copyright {
-    font-size: 0.85rem;
+    font-size: 0.75rem;
     line-height: 1.6;
     opacity: 0.7;
     margin: 0;
@@ -1384,6 +1391,37 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 
     .ihn-newsletter-form {
         max-width: 100%;
+    }
+}
+
+@media (min-width: 901px) {
+    .ihn-footer-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: auto auto;
+    }
+
+    .ihn-footer-newsletter {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        justify-self: start;
+    }
+
+    .ihn-footer-socials {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        justify-self: center;
+    }
+
+    .ihn-footer-contact {
+        grid-column: 3;
+        grid-row: 1;
+        justify-self: end;
+    }
+
+    .ihn-footer-copy {
+        grid-column: 3;
+        grid-row: 2;
+        justify-self: end;
     }
 }
 
