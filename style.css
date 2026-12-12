@@ -1086,7 +1086,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 
 .ihn-footer-grid {
     display: grid;
-    grid-template-columns: auto 1fr auto auto;
+    grid-template-columns: 1fr auto auto auto;
     gap: 2rem;
     align-items: center;
     padding-left: 2rem;
@@ -1096,8 +1096,22 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 
 .ihn-footer-socials {
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
+    width: 190px !important;
+    max-width: 100%;
+    box-sizing: border-box;
+    justify-self: start;
     gap: 0.75rem;
+    border: 1px solid var(--color-accent);
+    padding: 1rem;
+    order: 2;
+}
+
+.ihn-footer-socials::before {
+    content: "Vind in het nauw op";
+    flex-basis: 100%;
+    font-weight: 700;
 }
 
 .ihn-social-link {
@@ -1115,6 +1129,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    order: 1;
 }
 
 .ihn-newsletter-form {
@@ -1194,6 +1209,8 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 .ihn-footer-contact {
     font-size: 0.9rem;
     line-height: 1.6;
+    order: 3;
+    align-self: end;
 }
 
 .ihn-footer-contact p {
@@ -1218,6 +1235,8 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 
 .ihn-footer-copy {
     text-align: right;
+    order: 4;
+    align-self: end;
 }
 
 .ihn-archief-link {

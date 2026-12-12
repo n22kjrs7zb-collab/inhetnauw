@@ -870,6 +870,39 @@ add_action('wp_footer', function () {
     }
 });
 
+// Geef de footer-socials een vaste profielbestemming en herkenbare introductie.
+add_filter('render_block', function ($block_content, $block) {
+    if (strpos($block_content, 'ihn-footer-socials') === false) {
+        return $block_content;
+    }
+
+    return preg_replace_callback('/<a\b([^>]*)>/i', function ($match) {
+        $attributes = $match[1];
+        $profile_url = '';
+
+        if (preg_match('/facebook/i', $attributes)) {
+            $profile_url = 'https://www.facebook.com/inhetnauw';
+        } elseif (preg_match('/instagram/i', $attributes)) {
+            $profile_url = 'https://www.instagram.com/inhetnauw/';
+        } elseif (preg_match('/linkedin/i', $attributes)) {
+            $profile_url = 'https://www.linkedin.com/in/cindydeumers/';
+        }
+
+        if ($profile_url === '') {
+            return $match[0];
+        }
+
+        $attributes = preg_replace(
+            '/\bhref=(["\']).*?\1/i',
+            'href="' . esc_url($profile_url) . '"',
+            $attributes,
+            1
+        );
+
+        return '<a' . $attributes . '>';
+    }, $block_content);
+}, 10, 2);
+
 // Vervang "Stuur een bericht" door "Contact" in de footer via JavaScript
 add_action('wp_footer', function() {
     echo '<script>document.addEventListener("DOMContentLoaded", function() {
