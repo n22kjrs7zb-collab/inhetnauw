@@ -187,11 +187,11 @@ header.ihn-header:not(.wp-block-group) * {
     gap: 0.1rem;
 }
 
-/* 6rem margin verschuift het blok 3rem naar rechts in de gecentreerde
+/* 8rem margin verschuift het blok 4rem naar rechts in de gecentreerde
    flex-kolom; bewust geen transform, zodat de absoluut gepositioneerde
    trigger-warning zijn containing block in de header houdt. */
 header.ihn-header:not(.wp-block-group) .ihn-doneer-wrap {
-    margin-left: 6rem;
+    margin-left: 10rem;
 }
 
 .ihn-doneer-pre {
@@ -256,6 +256,11 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     flex-shrink: 0;
     grid-column: 3;
     justify-self: end;
+    transform: translateX(-4.0rem);
+    /* Eigen stacking-context (transform) houdt het menu-paneel gevangen op
+       z-index auto; hiermee schildert de nav (en het paneel) boven de
+       gepositioneerde pagina-inhoud (tegels, De Uitspraak-kaart). */
+    z-index: 1000;
 }
 
 .ihn-hamburger-btn {
@@ -337,9 +342,33 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     transition: background 0.15s, color 0.15s;
 }
 
-.ihn-nav-menu li a:hover {
+.ihn-nav-menu li a:hover,
+.ihn-nav-menu li .ihn-sub-toggle:hover,
+.ihn-nav-menu li:hover > a,
+.ihn-nav-menu li:hover > .ihn-sub-toggle {
+    background-color: var(--color-btn) !important;
+    color: #ffffff !important;
+}
+
+.ihn-nav-donate,
+.ihn-nav-legal {
+    position: relative;
+}
+
+.ihn-nav-donate::before,
+.ihn-nav-legal::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 5px;
+    background-color: transparent;
+    pointer-events: none;
+    transition: background-color 0.15s;
+}
+
+.ihn-nav-donate:hover::before,
+.ihn-nav-legal:hover::before {
     background-color: var(--color-btn);
-    color: #ffffff;
 }
 
 
@@ -1306,11 +1335,6 @@ Correctie om titel van vonnis juiste font te geven
     justify-content: space-between;
     gap: 0.5rem;
     transition: background 0.15s, color 0.15s;
-}
-
-.ihn-nav-sub > .ihn-sub-toggle:hover {
-    background-color: var(--color-btn);
-    color: #ffffff;
 }
 
 .ihn-nav-sub > .ihn-sub-toggle::after {
