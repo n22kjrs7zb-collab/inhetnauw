@@ -113,13 +113,17 @@ h1, h2, h3, h4, h5, h6,
    DROPCAP
    ============================================ */
 
+p.has-drop-cap {
+    text-indent: -0.2em;
+}
+
 p.has-drop-cap::first-letter {
     font-family: 'EB Garamond', Georgia, serif !important;
     font-weight: 800 !important;
     font-size: 3.6em !important;
     float: left;
     line-height: 0.85 !important;
-    margin: 0.06em 0.08em 0 0 !important;
+    margin: -0.02em 0.08em 0 -0.26em !important;
     color: inherit !important;
 }
 
