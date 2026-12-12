@@ -882,6 +882,65 @@ add_action('wp_footer', function() {
     });</script>';
 });
 
+// Wijzig de placeholder van het nieuwsbriefveld in de footer.
+add_action('wp_footer', function() {
+    echo '<script>document.addEventListener("DOMContentLoaded", function() {
+        var nieuwsbriefvelden = document.querySelectorAll(".ihn-newsletter-input");
+        nieuwsbriefvelden.forEach(function(veld) {
+            veld.setAttribute("placeholder", "E-mail");
+        });
+
+        var formulieren = document.querySelectorAll(".ihn-newsletter-form");
+        formulieren.forEach(function(formulier) {
+            var veld = formulier.querySelector(".ihn-newsletter-input");
+            if (!veld) {
+                return;
+            }
+
+            veld.type = "email";
+            veld.required = true;
+
+            formulier.addEventListener("submit", function(event) {
+                event.preventDefault();
+
+                if (veld.value.trim() === "") {
+                    return;
+                }
+
+                var geldigEmailformaat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(veld.value.trim());
+                if (!veld.checkValidity() || !geldigEmailformaat) {
+                    var foutPopup = document.createElement("div");
+                    foutPopup.className = "ihn-newsletter-popup";
+                    foutPopup.setAttribute("role", "dialog");
+                    foutPopup.setAttribute("aria-modal", "true");
+                    foutPopup.innerHTML = "<div class=\"ihn-newsletter-popup-content\"><p>Het lijkt dat je een ongeldig e-mail adres hebt ingevuld. Controleer het adres en probeer het opnieuw.</p><button type=\"button\" class=\"ihn-newsletter-popup-ok\">OK</button></div>";
+                    document.body.appendChild(foutPopup);
+
+                    var foutOkKnop = foutPopup.querySelector(".ihn-newsletter-popup-ok");
+                    foutOkKnop.addEventListener("click", function() {
+                        foutPopup.remove();
+                    });
+                    foutOkKnop.focus();
+                    return;
+                }
+
+                var popup = document.createElement("div");
+                popup.className = "ihn-newsletter-popup";
+                popup.setAttribute("role", "dialog");
+                popup.setAttribute("aria-modal", "true");
+                popup.innerHTML = "<div class=\"ihn-newsletter-popup-content\"><p>E-mailadres ingeschreven voor nieuwsbrief</p><button type=\"button\" class=\"ihn-newsletter-popup-ok\">OK</button></div>";
+                document.body.appendChild(popup);
+
+                var okKnop = popup.querySelector(".ihn-newsletter-popup-ok");
+                okKnop.addEventListener("click", function() {
+                    popup.remove();
+                });
+                okKnop.focus();
+            });
+        });
+    });</script>';
+});
+
 add_action('init', function () {
     register_block_pattern(
         'inhetnauw/het-vonnis',

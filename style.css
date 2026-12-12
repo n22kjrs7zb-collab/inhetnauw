@@ -1156,6 +1156,41 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     opacity: 0.85;
 }
 
+.ihn-newsletter-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgb(0 0 0 / 45%);
+}
+
+.ihn-newsletter-popup-content {
+    width: min(100%, 360px);
+    padding: 1.5rem;
+    background: var(--color-bg);
+    color: var(--color-text);
+    text-align: center;
+    box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 25%);
+}
+
+.ihn-newsletter-popup-content p {
+    margin: 0 0 1rem;
+}
+
+.ihn-newsletter-popup-ok {
+    padding: 0.45em 1.2em;
+    background-color: var(--color-btn);
+    color: #ffffff;
+    border: none;
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
 .ihn-footer-contact {
     font-size: 0.9rem;
     line-height: 1.6;
