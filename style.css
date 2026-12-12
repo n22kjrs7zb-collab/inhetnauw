@@ -16,8 +16,8 @@ Version: 1.0
     --color-uitspraak-bg: #eeeeea;
     --color-uitspraak-text: #1c1c1c;
     --color-text:         #1c1c1c;
-    --color-accent:       #2f4a7a;
-    --color-btn:          #2f4a7a;
+    --color-accent:       #36558a;
+    --color-btn:          #36558a;
 }
 
 html[data-theme="dark"] {
@@ -27,8 +27,8 @@ html[data-theme="dark"] {
     --color-uitspraak-bg: #2d2b2a;
     --color-uitspraak-text: #e8e0d0;
     --color-text:         #e8e0d0;
-    --color-accent:       #2563EB;
-    --color-btn:          #2563EB;
+    --color-accent:       #36558a;
+    --color-btn:          #36558a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -39,8 +39,8 @@ html[data-theme="dark"] {
         --color-uitspraak-bg: #2d2b2a;
         --color-uitspraak-text: #e8e0d0;
         --color-text:         #e8e0d0;
-        --color-accent:       #2563EB;
-        --color-btn:          #2563EB;
+        --color-accent:       #36558a;
+        --color-btn:          #36558a;
     }
 }
 
