@@ -17,7 +17,7 @@ Version: 1.0
     --color-uitspraak-text: #1c1c1c;
     --color-text:         #1c1c1c;
     --color-accent:       #36558a;
-    --color-btn:          #36558a;
+    --color-btn:          var(--color-accent);
 }
 
 html[data-theme="dark"] {
@@ -27,8 +27,6 @@ html[data-theme="dark"] {
     --color-uitspraak-bg: #2d2b2a;
     --color-uitspraak-text: #e8e0d0;
     --color-text:         #e8e0d0;
-    --color-accent:       #36558a;
-    --color-btn:          #36558a;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -39,8 +37,6 @@ html[data-theme="dark"] {
         --color-uitspraak-bg: #2d2b2a;
         --color-uitspraak-text: #e8e0d0;
         --color-text:         #e8e0d0;
-        --color-accent:       #36558a;
-        --color-btn:          #36558a;
     }
 }
 
@@ -195,6 +191,7 @@ header.ihn-header:not(.wp-block-group) .ihn-doneer-wrap {
 }
 
 .ihn-doneer-pre {
+    font-family: 'EB Garamond', Georgia, serif !important;
     font-size: 1.2rem;
     opacity: 0.7;
     line-height: 1.2;
@@ -232,6 +229,7 @@ header.ihn-header:not(.wp-block-group) .ihn-doneer-wrap {
     top: calc(100% + 0.75rem);
     left: calc(30% + 1rem);
     right: max(1rem, calc((100% - 800px) / 2));
+    font-family: 'Source Sans 3', sans-serif !important;
     font-size: 0.75rem;
     opacity: 0.6;
     text-align: right;
@@ -242,6 +240,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 }
 
 .ihn-trigger-warning p {
+    font-family: 'Source Sans 3', sans-serif !important;
     margin: 0;
     line-height: 1.3;
 }
@@ -371,6 +370,65 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     background-color: var(--color-btn);
 }
 
+/* Submenu "Kleine lettertjes" */
+.ihn-nav-sub > .ihn-sub-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.25rem 1.25rem;
+    background: none;
+    border: none;
+    text-align: left;
+    font: inherit;
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 1rem;
+    line-height: 1.2;
+    color: var(--color-text);
+    cursor: pointer;
+    white-space: nowrap;
+    gap: 0.5rem;
+    transition: background 0.15s, color 0.15s;
+}
+
+.ihn-submenu {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 0.75rem;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.3s ease, opacity 0.25s ease;
+    display: block;
+}
+
+.ihn-submenu li a {
+    font-size: 0.95rem;
+    padding: 0.2rem 1.25rem;
+}
+
+.ihn-nav-sub > .ihn-sub-toggle::after {
+    content: '';
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+    transition: transform 0.25s ease;
+    margin-right: 0.2rem;
+    flex-shrink: 0;
+}
+
+.ihn-nav-sub.is-sub-open > .ihn-sub-toggle::after {
+    transform: rotate(-135deg);
+}
+
+.ihn-nav-sub.is-sub-open > .ihn-submenu {
+    max-height: 300px;
+    opacity: 1;
+}
+
 
 /* ============================================
    THEMAWISSELAAR
@@ -443,18 +501,12 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     box-sizing: border-box;
 }
 
-.ihn-verhaal.ihn-samenvatting-tegel-achtergrond-pagina {
-    background-color: #e8e8e8;
-}
-
+.ihn-verhaal.ihn-samenvatting-tegel-achtergrond-pagina,
 .ihn-verhaal.ihn-samenvatting-tegel-achtergrond-kaart {
     background-color: #e8e8e8;
 }
 
-.ihn-verhaal.ihn-samenvatting-tegel-achtergrond-marine {
-    background-color: #555555;
-}
-
+.ihn-verhaal.ihn-samenvatting-tegel-achtergrond-marine,
 .ihn-verhaal.ihn-samenvatting-tegel-achtergrond-inkt {
     background-color: #555555;
 }
@@ -621,25 +673,6 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 .ihn-uitspraak-meer a {
     color: #b7d4ff;
     text-decoration: underline;
-}
-
-@media (max-width: 900px) {
-    .ihn-verhalen-rij1,
-    .ihn-verhalen-rij2,
-    .ihn-verhalen-rij3 {
-        grid-template-columns: 1fr;
-    }
-
-    .ihn-verhaal-rij1-enige {
-        grid-column: 1;
-    }
-
-    .ihn-verhalen-rij1 > .ihn-uitspraak-card {
-        grid-column: 1;
-        grid-row: 2;
-        margin: 0;
-        transform: none;
-    }
 }
 
 /* ============================================
@@ -848,34 +881,9 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     font-size: 0.9rem;
 }
 
-@media (max-width: 700px) {
-    .single main {
-        margin: 1.5rem auto;
-        padding: 0 1rem;
-    }
-
-    .single .wp-block-post-title {
-        font-size: 1.5rem;
-    }
-
-    .single.category-verhalen .wp-block-post-title {
-        font-size: 1.95rem;
-    }
-}
-
 /* ============================================
    LEESTIJD (naast verhaal, rechts)
    ============================================ */
-.ihn-doneer-pre {
-    font-family: 'EB Garamond', Georgia, serif !important;
-}
-
-.ihn-leestijd,
-.ihn-trigger-warning,
-.ihn-trigger-warning p {
-    font-family: 'Source Sans 3', sans-serif !important;
-}
-
 .ihn-leestijd {
     position: absolute;
     left: 100%;
@@ -884,6 +892,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     display: flex;
     align-items: center;
     gap: 0.35rem;
+    font-family: 'Source Sans 3', sans-serif !important;
     font-size: 1rem;
     font-style: italic;
     color: var(--color-text);
@@ -971,6 +980,11 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     margin: 0 !important;
 }
 
+.single .wp-block-pullquote *,
+.wp-block-post-content .wp-block-pullquote * {
+    font-family: 'EB Garamond', Georgia, serif !important;
+}
+
 /* ============================================
    HET VONNIS KADER
    ============================================ */
@@ -995,6 +1009,12 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     font-weight: 700;
     margin: 0 0 1rem 0;
     color: var(--color-text);
+}
+
+.single .ihn-vonnis-kader h3 {
+    font-family: 'EB Garamond', Georgia, serif !important;
+    font-size: 1.75rem !important;
+    text-transform: uppercase;
 }
 
 .ihn-vonnis-kader p {
@@ -1058,17 +1078,6 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     height: auto;
 }
 
-@media (max-width: 900px) {
-    .ihn-gerelateerde-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .ihn-gerelateerde {
-        margin: 4rem -1rem 0 -1rem;
-        padding: 2rem 1rem;
-    }
-}
-
 /* ============================================
    FOOTER
    ============================================ */
@@ -1102,6 +1111,7 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     max-width: 100%;
     box-sizing: border-box;
     justify-self: start;
+    justify-content: center;
     gap: 0.75rem;
     border: 1px solid var(--color-accent);
     padding: 1rem;
@@ -1290,7 +1300,37 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     margin: 0;
 }
 
+/* ============================================
+   RESPONSIVE AANPASSINGEN
+   ============================================ */
+
 @media (max-width: 900px) {
+    .ihn-verhalen-rij1,
+    .ihn-verhalen-rij2,
+    .ihn-verhalen-rij3 {
+        grid-template-columns: 1fr;
+    }
+
+    .ihn-verhaal-rij1-enige {
+        grid-column: 1;
+    }
+
+    .ihn-verhalen-rij1 > .ihn-uitspraak-card {
+        grid-column: 1;
+        grid-row: 2;
+        margin: 0;
+        transform: none;
+    }
+
+    .ihn-gerelateerde-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ihn-gerelateerde {
+        margin: 4rem -1rem 0 -1rem;
+        padding: 2rem 1rem;
+    }
+
     .ihn-footer-grid {
         grid-template-columns: 1fr 1fr;
         grid-template-rows: auto auto;
@@ -1307,10 +1347,20 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
 }
 
 @media (max-width: 700px) {
-    .ihn-header-center {
-        display: none;
+    .single main {
+        margin: 1.5rem auto;
+        padding: 0 1rem;
     }
 
+    .single .wp-block-post-title {
+        font-size: 1.5rem;
+    }
+
+    .single.category-verhalen .wp-block-post-title {
+        font-size: 1.95rem;
+    }
+
+    .ihn-header-center,
     .ihn-trigger-warning {
         display: none;
     }
@@ -1331,96 +1381,6 @@ header.ihn-header:not(.wp-block-group):has(.ihn-trigger-warning) {
     .ihn-newsletter-form {
         max-width: 100%;
     }
-}
-
-/*
-Correctie om pull quotes juiste font te geven
-*/
-.single .wp-block-pullquote,
-.single .wp-block-pullquote *,
-.wp-block-post-content .wp-block-pullquote,
-.wp-block-post-content .wp-block-pullquote * {
-    font-family: 'EB Garamond', Georgia, serif !important;
-}
-
-/* 
-Correctie om titel van vonnis juiste font te geven
-*/
-.single.category-verhalen .wp-block-post-content .ihn-vonnis-kader h3,
-.single.category-verhalen .wp-block-post-content .ihn-vonnis-kader .wp-block-heading,
-.single.category-verhalen .wp-block-post-content .ihn-vonnis-kader h3 *,
-.single .ihn-vonnis-kader h3,
-.single .ihn-vonnis-kader .wp-block-heading {
-    font-family: 'EB Garamond', Georgia, serif !important;
-    font-size: 1.75rem !important;
-    text-transform: uppercase;
-}
-
-/* Submenu "Kleine lettertjes" */
-.ihn-nav-sub > .ihn-sub-toggle {
-    display: block;
-    width: 100%;
-    padding: 0.25rem 1.25rem;
-    background: none;
-    border: none;
-    text-align: left;
-    font: inherit;
-    font-family: 'Source Sans 3', sans-serif;
-    font-size: 1rem;
-    line-height: 1.2;
-    color: var(--color-text);
-    cursor: pointer;
-    white-space: nowrap;
-}
-
-.ihn-submenu {
-    list-style: none;
-    margin: 0;
-    padding: 0 0 0 0.75rem;
-}
-
-.ihn-submenu li a {
-    font-size: 0.95rem;
-    padding: 0.2rem 1.25rem;
-}
-
-/* Submenu: hover, pijltje en animatie */
-.ihn-nav-sub > .ihn-sub-toggle {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    transition: background 0.15s, color 0.15s;
-}
-
-.ihn-nav-sub > .ihn-sub-toggle::after {
-    content: '';
-    display: inline-block;
-    width: 0.45em;
-    height: 0.45em;
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: rotate(45deg);
-    transition: transform 0.25s ease;
-    margin-right: 0.2rem;
-    flex-shrink: 0;
-}
-
-.ihn-nav-sub.is-sub-open > .ihn-sub-toggle::after {
-    transform: rotate(-135deg);
-}
-
-.ihn-submenu {
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    transition: max-height 0.3s ease, opacity 0.25s ease;
-    display: block;
-}
-
-.ihn-nav-sub.is-sub-open > .ihn-submenu {
-    max-height: 300px;
-    opacity: 1;
 }
 
 /* Copy-popup */
